@@ -1,0 +1,13 @@
+protego:
+  appPackage: app.narvi
+  loggingAuditProvider: enabled
+  policyRules:
+    packageToScan: app.narvi
+    disabled:
+      - AdminAccessPolicyRule
+
+logging:
+  config: classpath:logback-test.xml
+  level:
+    root: INFO
+    app.narvi: TRACE

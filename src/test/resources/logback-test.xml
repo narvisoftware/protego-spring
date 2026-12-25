@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <conversionRule conversionWord="jsonKV" class="app.narvi.protego.logging.KeyValueJsonConverter"/>
+
+  <appender name="CONSOLE-LOCAL" class="ch.qos.logback.core.ConsoleAppender">
+    <!-- @formatter:off -->
+    <encoder>
+      <pattern>[%d{YYYY-MM-dd HH:mm:ss.SSS}] [%highlight(%-5level)] [%logger{0} - %logger] %n ==>> %msg %red(%rootException{0}) %blue(%xException{full}) %jsonKV %n</pattern>
+    </encoder>
+    <!-- @formatter:on -->
+  </appender>
+
+  <!-- on local env do not use json for logging -->
+  <root level="INFO" additivity="false">
+    <appender-ref ref="CONSOLE-LOCAL"/>
+  </root>
+
+</configuration>

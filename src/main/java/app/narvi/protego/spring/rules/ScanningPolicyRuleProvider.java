@@ -2,11 +2,8 @@ package app.narvi.protego.spring.rules;
 
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.GenericDeclaration;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
-import java.lang.reflect.TypeVariable;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,15 +20,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider;
-import org.springframework.core.type.AnnotationMetadata;
 import org.springframework.core.type.filter.AssignableTypeFilter;
 import org.springframework.stereotype.Component;
 
-import app.narvi.protego.permission.Action;
-import app.narvi.protego.permission.Permission;
-import app.narvi.protego.PolicyRule;
 import app.narvi.protego.PolicyRulesProvider;
-import app.narvi.protego.spring.permission.BasePermission;
+import app.narvi.protego.permission.BasePermission;
+import app.narvi.protego.permission.Permission;
 
 @Component
 public class ScanningPolicyRuleProvider implements PolicyRulesProvider, InitializingBean {
@@ -92,11 +86,11 @@ public class ScanningPolicyRuleProvider implements PolicyRulesProvider, Initiali
           votingPolicyRulesCollection.addVotingPolicyRules(applicationContext.getBean(policyRule, permission)
           );
         } catch (Exception e) {
-          votingPolicyRulesCollection.addUnableToVotePolicyRules(policyRule,
+          votingPolicyRulesCollection.addIncompatiblePolicyRules(policyRule,
               "Cannot instantiate permission: " + e.getMessage());
         }
       } else {
-        votingPolicyRulesCollection.addUnableToVotePolicyRules(policyRule,
+        votingPolicyRulesCollection.addIncompatiblePolicyRules(policyRule,
             "Permission " + getClass().getSimpleName() + " does not have constructor of type "
                 + permission.getClass().getSimpleName());
       }
